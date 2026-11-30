@@ -1,0 +1,93 @@
+================================================================================
+Simple and nested compound wildcards
+================================================================================
+
+class Compound {
+    public static void main() {
+        #{
+            #{
+                System.out.println("Hello");
+            }
+        }
+    }
+}
+
+--------------------------------------------------------------------------------
+
+(program
+  (class_declaration
+    name: (identifier)
+    body: (class_body
+      (method_declaration
+        (modifiers)
+        type: (void_type)
+        name: (identifier)
+        parameters: (formal_parameters)
+        body: (block
+          (compound_wildcard
+            body: (block
+              (compound_wildcard
+                body: (block
+                  (expression_statement
+                    (method_invocation
+                      object: (field_access
+                        object: (identifier)
+                        field: (identifier))
+                      name: (identifier)
+                      arguments: (argument_list
+                        (string_literal
+                          (string_fragment))))))))))))))
+
+================================================================================
+Compound wildcard with number bounds and inside class body / top-level
+================================================================================
+
+#{
+    class A {
+        #(1,3){
+            int x = 1;
+        }
+    }
+}
+
+--------------------------------------------------------------------------------
+
+(program
+  (compound_wildcard
+    body: (block
+      (class_declaration
+        name: (identifier)
+        body: (class_body
+          (compound_wildcard
+            (wildcard_number)
+            body: (block
+              (local_variable_declaration
+                type: (integral_type)
+                declarator: (variable_declarator
+                  name: (identifier)
+                  value: (decimal_integer_literal))))))))))
+
+
+================================================================================
+Compound wildcard inside interface body
+================================================================================
+
+interface I {
+    #{
+        int x = 1;
+    }
+}
+
+--------------------------------------------------------------------------------
+
+(program
+  (interface_declaration
+    name: (identifier)
+    body: (interface_body
+      (compound_wildcard
+        body: (block
+          (local_variable_declaration
+            type: (integral_type)
+            declarator: (variable_declarator
+              name: (identifier)
+              value: (decimal_integer_literal))))))))

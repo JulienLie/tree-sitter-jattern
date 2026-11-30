@@ -1,0 +1,51 @@
+================================================================================
+Standard Java ? ternary and generic wildcards still parse cleanly
+================================================================================
+
+class JavaRegression {
+    List<?> list1;
+    List<? extends Number> list2;
+    int max(int a, int b) {
+        return a > b ? a : b;
+    }
+}
+
+--------------------------------------------------------------------------------
+
+(program
+  (class_declaration
+    (identifier)
+    (class_body
+      (field_declaration
+        (generic_type
+          (type_identifier)
+          (type_arguments
+            (wildcard)))
+        (variable_declarator
+          (identifier)))
+      (field_declaration
+        (generic_type
+          (type_identifier)
+          (type_arguments
+            (wildcard
+              (type_identifier))))
+        (variable_declarator
+          (identifier)))
+      (method_declaration
+        (integral_type)
+        (identifier)
+        (formal_parameters
+          (formal_parameter
+            (integral_type)
+            (identifier))
+          (formal_parameter
+            (integral_type)
+            (identifier)))
+        (block
+          (return_statement
+            (ternary_expression
+              (binary_expression
+                (identifier)
+                (identifier))
+              (identifier)
+              (identifier))))))))

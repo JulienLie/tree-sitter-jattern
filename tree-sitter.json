@@ -1,0 +1,41 @@
+{
+  "$schema": "https://tree-sitter.github.io/tree-sitter/assets/schemas/config.schema.json",
+  "grammars": [
+    {
+      "name": "jattern",
+      "camelcase": "Jattern",
+      "title": "Jattern",
+      "scope": "source.jattern",
+      "file-types": [
+        "jat",
+        "java"
+      ],
+      "injection-regex": "^jattern$",
+      "class-name": "TreeSitterJattern"
+    }
+  ],
+  "metadata": {
+    "version": "0.1.0",
+    "license": "MIT",
+    "description": "Grammar for the Jattern Query Language",
+    "authors": [
+      {
+        "name": "Julien Liénard",
+        "email": "julien.lienard@uclouvain.be",
+        "url": "https://github.com/JulienLie"
+      }
+    ],
+    "links": {
+      "repository": "https://github.com/JulienLie/tree-sitter-jattern"
+    }
+  },
+  "bindings": {
+    "c": true,
+    "go": true,
+    "node": true,
+    "python": true,
+    "rust": true,
+    "swift": true,
+    "zig": false
+  }
+}

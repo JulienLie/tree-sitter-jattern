@@ -1,0 +1,77 @@
+================================================================================
+Multiple compound wildcard inside method and at top level
+================================================================================
+
+#*{
+    System.out.println("Hello");
+}
+
+class Compound {
+    #*{
+        int x;
+    }
+    public static void main() {
+        #*{
+            return #;
+        }
+    }
+}
+
+--------------------------------------------------------------------------------
+
+(program
+  (multiple_compound_wildcard
+    body: (block
+      (expression_statement
+        (method_invocation
+          object: (field_access
+            object: (identifier)
+            field: (identifier))
+          name: (identifier)
+          arguments: (argument_list
+            (string_literal
+              (string_fragment)))))))
+  (class_declaration
+    name: (identifier)
+    body: (class_body
+      (multiple_compound_wildcard
+        body: (block
+          (local_variable_declaration
+            type: (integral_type)
+            declarator: (variable_declarator
+              name: (identifier)))))
+      (method_declaration
+        (modifiers)
+        type: (void_type)
+        name: (identifier)
+        parameters: (formal_parameters)
+        body: (block
+          (multiple_compound_wildcard
+            body: (block
+              (return_statement
+                (simple_wildcard)))))))))
+
+
+================================================================================
+Multiple compound wildcard inside interface body
+================================================================================
+
+interface J {
+    #*{
+        int x = 1;
+    }
+}
+
+--------------------------------------------------------------------------------
+
+(program
+  (interface_declaration
+    name: (identifier)
+    body: (interface_body
+      (multiple_compound_wildcard
+        body: (block
+          (local_variable_declaration
+            type: (integral_type)
+            declarator: (variable_declarator
+              name: (identifier)
+              value: (decimal_integer_literal))))))))

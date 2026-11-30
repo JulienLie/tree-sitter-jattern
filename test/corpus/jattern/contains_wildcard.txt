@@ -1,0 +1,118 @@
+================================================================================
+Contains wildcard in expressions and statements
+================================================================================
+
+class Calculator {
+    public static float pi(int n) {
+        int x = 0;
+        for (int i = 0; i < n+1; i++) {
+            x += #<2*i+1>;
+        }
+        #<x>;
+        return #<#x> + #<#y>;
+    }
+}
+
+--------------------------------------------------------------------------------
+
+(program
+  (class_declaration
+    (identifier)
+    (class_body
+      (method_declaration
+        (modifiers)
+        (floating_point_type)
+        (identifier)
+        (formal_parameters
+          (formal_parameter
+            (integral_type)
+            (identifier)))
+        (block
+          (local_variable_declaration
+            (integral_type)
+            (variable_declarator
+              (identifier)
+              (decimal_integer_literal)))
+          (for_statement
+            (local_variable_declaration
+              (integral_type)
+              (variable_declarator
+                (identifier)
+                (decimal_integer_literal)))
+            (binary_expression
+              (identifier)
+              (binary_expression
+                (identifier)
+                (decimal_integer_literal)))
+            (update_expression
+              (identifier))
+            (block
+              (expression_statement
+                (assignment_expression
+                  (identifier)
+                  (contains_wildcard
+                    (binary_expression
+                      (binary_expression
+                        (decimal_integer_literal)
+                        (identifier))
+                      (decimal_integer_literal)))))))
+          (expression_statement
+            (contains_wildcard
+              (identifier)))
+          (return_statement
+            (binary_expression
+              (contains_wildcard
+                (var_wildcard
+                  (identifier)))
+              (contains_wildcard
+                (var_wildcard
+                  (identifier))))))))))
+
+================================================================================
+Contains wildcard with method invocation receiver and curly brace form
+================================================================================
+
+class Observer {
+    void notify(#*) {
+        #<#observerList>.update(#*);
+        return #<{ a > b }>;
+    }
+    int f() {
+        return #< #<x> >;
+    }
+}
+
+--------------------------------------------------------------------------------
+
+(program
+  (class_declaration
+    (identifier)
+    (class_body
+      (method_declaration
+        (void_type)
+        (identifier)
+        (formal_parameters
+          (multiple_wildcard))
+        (block
+          (expression_statement
+            (method_invocation
+              (contains_wildcard
+                (var_wildcard
+                  (identifier)))
+              (identifier)
+              (argument_list
+                (multiple_wildcard))))
+          (return_statement
+            (contains_wildcard
+              (binary_expression
+                (identifier)
+                (identifier))))))
+      (method_declaration
+        (integral_type)
+        (identifier)
+        (formal_parameters)
+        (block
+          (return_statement
+            (contains_wildcard
+              (contains_wildcard
+                (identifier)))))))))

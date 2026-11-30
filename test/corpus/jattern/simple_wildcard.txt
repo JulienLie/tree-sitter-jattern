@@ -1,0 +1,136 @@
+================================================================================
+Simple wildcard as class, interface, record, method, field, and variable names
+================================================================================
+
+class # {
+    String #;
+    public static void #() {
+        int # = 0;
+    }
+}
+
+interface # {
+}
+
+record #(# #) {
+}
+
+--------------------------------------------------------------------------------
+
+(program
+  (class_declaration
+    (identifier
+      (simple_wildcard))
+    (class_body
+      (field_declaration
+        (type_identifier)
+        (variable_declarator
+          (identifier
+            (simple_wildcard))))
+      (method_declaration
+        (modifiers)
+        (void_type)
+        (identifier
+          (simple_wildcard))
+        (formal_parameters)
+        (block
+          (local_variable_declaration
+            (integral_type)
+            (variable_declarator
+              (identifier
+                (simple_wildcard))
+              (decimal_integer_literal)))))))
+  (interface_declaration
+    (identifier
+      (simple_wildcard))
+    (interface_body))
+  (record_declaration
+    (identifier
+      (simple_wildcard))
+    (formal_parameters
+      (formal_parameter
+        (type_identifier
+          (simple_wildcard))
+        (identifier
+          (simple_wildcard))))
+    (class_body)))
+
+================================================================================
+Simple wildcard as type and array types
+================================================================================
+
+class A {
+    # value;
+    #[] arr1;
+    # #arr2;
+    # #[];
+}
+
+--------------------------------------------------------------------------------
+
+(program
+  (class_declaration
+    (identifier)
+    (class_body
+      (field_declaration
+        (type_identifier
+          (simple_wildcard))
+        (variable_declarator
+          (identifier)))
+      (field_declaration
+        (array_type
+          (type_identifier
+            (simple_wildcard))
+          (dimensions))
+        (variable_declarator
+          (identifier)))
+      (field_declaration
+        (type_identifier
+          (simple_wildcard))
+        (variable_declarator
+          (identifier
+            (var_wildcard
+              (identifier)))))
+      (field_declaration
+        (type_identifier
+          (simple_wildcard))
+        (variable_declarator
+          (identifier
+            (simple_wildcard))
+          (dimensions))))))
+
+================================================================================
+Simple wildcard as expression and statement
+================================================================================
+
+class Calculator {
+    public static int compute(int a, int b) {
+        #;
+        return # + #;
+    }
+}
+
+--------------------------------------------------------------------------------
+
+(program
+  (class_declaration
+    (identifier)
+    (class_body
+      (method_declaration
+        (modifiers)
+        (integral_type)
+        (identifier)
+        (formal_parameters
+          (formal_parameter
+            (integral_type)
+            (identifier))
+          (formal_parameter
+            (integral_type)
+            (identifier)))
+        (block
+          (expression_statement
+            (simple_wildcard))
+          (return_statement
+            (binary_expression
+              (simple_wildcard)
+              (simple_wildcard))))))))

@@ -1,0 +1,119 @@
+================================================================================
+Number wildcards in formal parameters
+================================================================================
+
+class A {
+    void f(#(2)) {}
+    void g(#(1,3)) {}
+    void h(#(2,)) {}
+}
+
+--------------------------------------------------------------------------------
+
+(program
+  (class_declaration
+    (identifier)
+    (class_body
+      (method_declaration
+        (void_type)
+        (identifier)
+        (formal_parameters
+          (number_wildcard))
+        (block))
+      (method_declaration
+        (void_type)
+        (identifier)
+        (formal_parameters
+          (number_wildcard))
+        (block))
+      (method_declaration
+        (void_type)
+        (identifier)
+        (formal_parameters
+          (number_wildcard))
+        (block)))))
+
+================================================================================
+Number wildcard in statements, array creation, and method calls
+================================================================================
+
+class B {
+    public static void main() {
+        #(3,5);
+        #(#(3,));
+        # #[] = new #[]{ #(3,) };
+    }
+}
+
+--------------------------------------------------------------------------------
+
+(program
+  (class_declaration
+    (identifier)
+    (class_body
+      (method_declaration
+        (modifiers)
+        (void_type)
+        (identifier)
+        (formal_parameters)
+        (block
+          (expression_statement
+            (number_wildcard))
+          (expression_statement
+            (method_invocation
+              (identifier
+                (simple_wildcard))
+              (argument_list
+                (number_wildcard))))
+          (local_variable_declaration
+            (type_identifier
+              (simple_wildcard))
+            (variable_declarator
+              (identifier
+                (simple_wildcard))
+              (dimensions)
+              (array_creation_expression
+                (type_identifier
+                  (simple_wildcard))
+                (dimensions)
+                (array_initializer
+                  (number_wildcard))))))))))
+
+
+================================================================================
+Number wildcard in switch label
+================================================================================
+
+class C {
+    void main(int a) {
+        switch (a) {
+            case #(1,3) -> {
+                break;
+            }
+        }
+    }
+}
+
+--------------------------------------------------------------------------------
+
+(program
+  (class_declaration
+    (identifier)
+    (class_body
+      (method_declaration
+        (void_type)
+        (identifier)
+        (formal_parameters
+          (formal_parameter
+            (integral_type)
+            (identifier)))
+        (block
+          (switch_expression
+            (parenthesized_expression
+              (identifier))
+            (switch_block
+              (switch_rule
+                (switch_label
+                  (number_wildcard))
+                (block
+                  (break_statement))))))))))

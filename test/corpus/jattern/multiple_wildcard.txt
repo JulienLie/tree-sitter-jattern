@@ -1,0 +1,84 @@
+================================================================================
+Multiple wildcard in formal parameters, argument list, array initializer, and block
+================================================================================
+
+class A {
+    void main(#*, int #, #*) {
+        print(#*);
+        int a[] = new int[]{ #* };
+        #*;
+    }
+}
+
+--------------------------------------------------------------------------------
+
+(program
+  (class_declaration
+    (identifier)
+    (class_body
+      (method_declaration
+        (void_type)
+        (identifier)
+        (formal_parameters
+          (multiple_wildcard)
+          (formal_parameter
+            (integral_type)
+            (identifier
+              (simple_wildcard)))
+          (multiple_wildcard))
+        (block
+          (expression_statement
+            (method_invocation
+              (identifier)
+              (argument_list
+                (multiple_wildcard))))
+          (local_variable_declaration
+            (integral_type)
+            (variable_declarator
+              (identifier)
+              (dimensions)
+              (array_creation_expression
+                (integral_type)
+                (dimensions)
+                (array_initializer
+                  (multiple_wildcard)))))
+          (expression_statement
+            (multiple_wildcard)))))))
+
+================================================================================
+Multiple wildcard in switch label
+================================================================================
+
+class A {
+    void main(int a) {
+        switch (a) {
+            case #* -> {
+                break;
+            }
+        }
+    }
+}
+
+--------------------------------------------------------------------------------
+
+(program
+  (class_declaration
+    (identifier)
+    (class_body
+      (method_declaration
+        (void_type)
+        (identifier)
+        (formal_parameters
+          (formal_parameter
+            (integral_type)
+            (identifier)))
+        (block
+          (switch_expression
+            (parenthesized_expression
+              (identifier))
+            (switch_block
+              (switch_rule
+                (switch_label
+                  (multiple_wildcard))
+                (block
+                  (break_statement))))))))))
